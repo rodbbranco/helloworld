@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import { gsap } from "@/lib/gsapConfig";
+import {useEffect, useRef} from "react";
 
 interface WidgetProps {
   label: string;
@@ -20,23 +19,6 @@ export default function Widget({ label, children, delayIndex = 0 }: WidgetProps)
     el.style.animation = `borderPulse 4s infinite`;
     el.style.animationDelay = `${delayIndex * 0.5}s`;
 
-    const handleMouseEnter = () => {
-      gsap.to(el, { borderColor: "var(--color-green-mid)", boxShadow: "0 0 20px rgba(57,168,57,0.15)", duration: 0.2 });
-      gsap.to(".widget-panel", { opacity: 0.6, duration: 0.2 });
-      gsap.to(el, { opacity: 1, duration: 0.2, overwrite: "auto" });
-    };
-    const handleMouseLeave = () => {
-      gsap.to(el, { borderColor: "var(--color-border)", boxShadow: "none", duration: 0.3 });
-      gsap.to(".widget-panel", { opacity: 1, duration: 0.3 });
-    };
-
-    el.addEventListener("mouseenter", handleMouseEnter);
-    el.addEventListener("mouseleave", handleMouseLeave);
-
-    return () => {
-      el.removeEventListener("mouseenter", handleMouseEnter);
-      el.removeEventListener("mouseleave", handleMouseLeave);
-    };
   }, [delayIndex]);
 
   return (

@@ -1,8 +1,8 @@
 "use client";
 
-import { useUsername } from "@/hooks/useUsername";
-import { useEffect, useRef } from "react";
-import { gsap, TextPlugin } from "@/lib/gsapConfig";
+import {useUsername} from "@/hooks/useUsername";
+import {useEffect, useRef} from "react";
+import {gsap} from "@/lib/gsapConfig";
 
 export default function Header() {
   const { username } = useUsername();
@@ -20,7 +20,8 @@ export default function Header() {
     <header className="flex justify-between items-end border-b border-border pb-4 mb-4">
       <div>
         <h1 className="text-green-bright text-xl font-bold uppercase tracking-widest">
-          HACKERHOME v1.0 <span className="text-green-mid font-normal ml-2 text-sm">[SYSTEM ONLINE]</span>
+          {/*HACKERHOME v1.0 */}
+          <span className="text-green-mid font-normal ml-2 text-sm">[SYSTEM ONLINE]</span>
         </h1>
       </div>
       <div className="text-right text-sm">
