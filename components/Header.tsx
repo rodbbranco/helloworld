@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <header className="flex justify-between items-end border-b border-border pb-4 mb-4">
       <div>
-        <h1 className="text-green-bright text-xl font-bold cursor-blink uppercase tracking-widest">
+        <h1 className="text-green-bright text-xl font-bold uppercase tracking-widest">
           HACKERHOME v1.0 <span className="text-green-mid font-normal ml-2 text-sm">[SYSTEM ONLINE]</span>
         </h1>
       </div>

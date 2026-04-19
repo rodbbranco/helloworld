@@ -43,6 +43,12 @@ export default function QuickLinksWidget({ delayIndex }: { delayIndex: number })
     localStorage.setItem("hackerhome_links", JSON.stringify(newLinks));
   };
 
+  const handleDelete = (index: number) => {
+    const newLinks = [...links];
+    newLinks.splice(index, 1);
+    saveLinks(newLinks);
+  };
+
   const handleLinkMouseDown = (e: React.MouseEvent<HTMLAnchorElement>) => {
     gsap.to(e.currentTarget, { scale: 0.96, backgroundColor: "rgba(77,255,77,0.08)", duration: 0.08 });
   };
@@ -114,19 +120,27 @@ export default function QuickLinksWidget({ delayIndex }: { delayIndex: number })
     <Widget label="// QUICK ACCESS PORTALS" delayIndex={delayIndex}>
       <div className="flex flex-wrap gap-2 mb-2">
         {links.map((link, i) => (
-          <a
-            key={i}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseDown={handleLinkMouseDown}
-            onMouseUp={handleLinkMouseUp}
-            onMouseLeave={handleLinkMouseLeave}
-            onMouseEnter={(e) => handleLinkMouseEnter(e, link.label)}
-            className="inline-block border border-border px-3 py-1 text-sm text-green-main hover:text-green-bright transition-colors select-none font-bold"
-          >
-            [ + <span className="label-text">{link.label}</span> ]
-          </a>
+          <div key={i} className="inline-flex items-stretch border border-border">
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseDown={handleLinkMouseDown}
+              onMouseUp={handleLinkMouseUp}
+              onMouseLeave={handleLinkMouseLeave}
+              // onMouseEnter={(e) => handleLinkMouseEnter(e, link.label)}
+              className="px-3 py-1 text-sm text-green-main hover:text-green-bright transition-colors select-none font-bold flex items-center"
+            >
+              [ + <span className="label-text">{link.label}</span> ]
+            </a>
+            <button
+              onClick={() => handleDelete(i)}
+              className="px-2 py-1 text-sm text-green-dim hover:text-red transition-colors border-l border-border flex items-center justify-center"
+              title="Delete link"
+            >
+              ×
+            </button>
+          </div>
         ))}
         <button
           onClick={toggleAdd}

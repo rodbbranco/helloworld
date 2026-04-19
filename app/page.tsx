@@ -7,6 +7,7 @@ import MatrixRain from "@/components/MatrixRain";
 import CRTOverlay from "@/components/CRTOverlay";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import LoadingScreen from "@/components/LoadingScreen";
 
 // Widgets
 import ClockWidget from "@/components/widgets/ClockWidget";
@@ -20,7 +21,13 @@ import QuickLinksWidget from "@/components/widgets/QuickLinksWidget";
 import { gsap } from "@/lib/gsapConfig";
 
 export default function DashboardPage() {
+  const [appReady, setAppReady] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
   const [booted, setBooted] = useState(false);
+
+  useEffect(() => {
+    document.fonts.ready.then(() => setAppReady(true));
+  }, []);
 
   useEffect(() => {
     if (booted) {
@@ -38,14 +45,22 @@ export default function DashboardPage() {
   }, [booted]);
 
   return (
-    <main className="relative min-h-screen">
-      <MatrixRain />
+    <>
       <CRTOverlay />
+      {showLoader && (
+        <LoadingScreen
+          isReady={appReady}
+          onDismiss={() => setShowLoader(false)}
+        />
+      )}
+      
+      <main className="relative min-h-screen" style={{ visibility: showLoader ? 'hidden' : 'visible' }}>
+        <MatrixRain />
 
-      {!booted ? (
-        <BootSequence onComplete={() => setBooted(true)} />
-      ) : (
-        <>
+        {!booted ? (
+          <BootSequence onComplete={() => setBooted(true)} />
+        ) : (
+          <>
           <IdentityPrompt />
           
           <div className="relative z-10 max-w-7xl mx-auto p-4 md:p-8 flex flex-col min-h-screen">
@@ -77,6 +92,7 @@ export default function DashboardPage() {
           </div>
         </>
       )}
-    </main>
+      </main>
+    </>
   );
 }

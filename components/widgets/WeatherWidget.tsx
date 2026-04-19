@@ -33,7 +33,7 @@ export default function WeatherWidget({ delayIndex }: { delayIndex: number }) {
 
   if (error) {
     return (
-      <div ref={widgetRef} className="h-full w-full">
+      <div ref={widgetRef} className="h-full w-full [&>div]:h-full">
         <Widget label="// ATMOSPHERIC CONDITIONS" delayIndex={delayIndex}>
           <div className="text-red font-bold text-sm">ERR: {error}</div>
         </Widget>
@@ -43,14 +43,16 @@ export default function WeatherWidget({ delayIndex }: { delayIndex: number }) {
 
   if (!weather) {
     return (
-      <Widget label="// ATMOSPHERIC CONDITIONS" delayIndex={delayIndex}>
-        <div className="text-green-dim cursor-blink text-sm">FETCHING...</div>
-      </Widget>
+      <div className="h-full w-full [&>div]:h-full">
+        <Widget label="// ATMOSPHERIC CONDITIONS" delayIndex={delayIndex}>
+          <div className="text-green-dim cursor-blink text-sm">FETCHING...</div>
+        </Widget>
+      </div>
     );
   }
 
   return (
-    <div ref={widgetRef} className="h-full w-full">
+    <div ref={widgetRef} className="h-full w-full [&>div]:h-full">
       <Widget label="// ATMOSPHERIC CONDITIONS" delayIndex={delayIndex}>
         <div className="flex items-center gap-4">
           <div className="text-4xl">{getWeatherEmoji(weather.conditionCode)}</div>

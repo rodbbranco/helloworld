@@ -44,7 +44,7 @@ export default function QuoteWidget({ delayIndex }: { delayIndex: number }) {
     <Widget label="// DAILY OPERATIVE BRIEFING" delayIndex={delayIndex}>
       <div 
         ref={quoteRef} 
-        className="text-lg md:text-2xl text-green-bright italic cursor-blink min-h-[4rem]"
+        className="text-lg md:text-2xl text-green-bright italic min-h-[4rem]"
       >
         <span className="text-transparent selection:text-transparent select-none">&gt; {quote.replace(/./g, "\u00a0")}</span>
       </div>

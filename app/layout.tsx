@@ -30,7 +30,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${jetBrainsMono.variable} ${shareTechMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col font-mono text-foreground bg-background overflow-hidden">
+      <body className="min-h-full flex flex-col font-mono text-foreground bg-background overflow-hidden selection:bg-primary selection:text-background">
         <TooltipProvider delay={0}>{children}</TooltipProvider>
       </body>
     </html>
