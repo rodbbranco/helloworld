@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { gsap, TextPlugin } from "@/lib/gsapConfig";
-import { useGSAP } from "@gsap/react";
+import React, {useEffect, useRef, useState} from "react";
+import {gsap} from "@/lib/gsapConfig";
+import {useGSAP} from "@gsap/react";
 
 interface LoadingScreenProps {
   isReady: boolean;
@@ -18,7 +18,7 @@ export default function LoadingScreen({ isReady, onDismiss }: LoadingScreenProps
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // Status lines logic
-  const lines = [
+  const lines: Array<{ text: string; dots: string; ok: string | false }> = [
     { text: "> scanning for signal ", dots: "............ ", ok: false },
     { text: "> frequency locked    ", dots: "        ", ok: "[OK]" },
     { text: "> acquiring user context ", dots: "......... ", ok: false },
