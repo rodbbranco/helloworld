@@ -15,8 +15,8 @@ const shareTechMono = Share_Tech_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HackerHome",
-  description: "Terminal Dashboard App",
+  title: "Hello Noob World",
+  description: "A home dashboard for hackers 'wanna be'"
 };
 
 export default function RootLayout({
